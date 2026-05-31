@@ -1,0 +1,27 @@
+#!/bin/sh
+# Maven wrapper script for Unix/Mac/Linux
+set -e
+MAVEN_PROJECTBASEDIR=$(pwd)
+MAVEN_WRAPPER_JAR="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.jar"
+MAVEN_WRAPPER_PROPERTIES="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.properties"
+
+if [ -r "$MAVEN_WRAPPER_PROPERTIES" ]; then
+    distributionUrl=$(sed -n 's/^distributionUrl=//p' "$MAVEN_WRAPPER_PROPERTIES")
+fi
+
+MAVEN_USER_HOME="${MAVEN_USER_HOME:-$HOME/.m2}"
+MAVEN_DIST_DIR="${MAVEN_USER_HOME}/wrapper/dists"
+
+# Download Maven if not present
+MAVEN_HOME="$MAVEN_DIST_DIR/$(echo "$distributionUrl" | sed 's|.*/||' | sed 's|-bin\.zip||')"
+if [ ! -d "$MAVEN_HOME" ]; then
+    mkdir -p "$MAVEN_DIST_DIR"
+    ZIP_FILE="$MAVEN_DIST_DIR/$(echo "$distributionUrl" | sed 's|.*/||')"
+    echo "Downloading Maven from: $distributionUrl"
+    curl -o "$ZIP_FILE" "$distributionUrl" 2>/dev/null || wget -O "$ZIP_FILE" "$distributionUrl" 2>/dev/null
+    unzip -q "$ZIP_FILE" -d "$MAVEN_DIST_DIR"
+    rm "$ZIP_FILE"
+fi
+
+MVN_CMD=$(find "$MAVEN_DIST_DIR" -name "mvn" -type f 2>/dev/null | head -1)
+exec "$MVN_CMD" "$@"
